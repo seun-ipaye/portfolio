@@ -4,6 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App.jsx";
 import { Analytics } from "@vercel/analytics/react";
+import { watchScale } from "./data/scale";
+
+watchScale();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

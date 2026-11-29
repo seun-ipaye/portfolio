@@ -28,7 +28,7 @@
 
 .ex-summary,
 .ex-text {
-  max-width: 640px;
+  max-width: 40rem;
   font-size: 0.95rem;
   line-height: 1.7;
   color: #7a7a7a;
@@ -44,7 +44,7 @@
 }
 
 .ex-section {
-  max-width: 640px;
+  max-width: 40rem;
   margin-top: 2.5rem;
   scroll-margin-top: 1.5rem;
 }

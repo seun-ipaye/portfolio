@@ -5,6 +5,8 @@
   box-sizing: border-box;
 }
 
+/* The root font size is set from src/data/scale.js so that everything (all
+   sizes are in rem) grows gently on big screens. 16px on phones and laptops. */
 html,
 body {
   width: 100%;
