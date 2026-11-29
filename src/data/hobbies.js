@@ -35,6 +35,8 @@ export const mangaPanels = [
   "/media/manga/IMG_5268.JPG",
   "/media/manga/IMG_5394.JPG",
   "/media/manga/IMG_5272.JPG",
+  "/media/manga/goal-roar.jpg",
+  "/media/manga/direct-shoot.jpg",
 ];
 
 export const manga = [

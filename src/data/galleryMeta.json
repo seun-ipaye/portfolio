@@ -54,26 +54,6 @@
     "w": 432,
     "h": 640
   },
-  "/media/manga/IMG_5180.JPG": {
-    "thumb": "/media/manga/thumbs/IMG_5180.jpg",
-    "w": 422,
-    "h": 640
-  },
-  "/media/manga/IMG_5249.JPG": {
-    "thumb": "/media/manga/thumbs/IMG_5249.jpg",
-    "w": 419,
-    "h": 640
-  },
-  "/media/manga/IMG_5250.JPG": {
-    "thumb": "/media/manga/thumbs/IMG_5250.jpg",
-    "w": 419,
-    "h": 640
-  },
-  "/media/manga/IMG_5251.JPG": {
-    "thumb": "/media/manga/thumbs/IMG_5251.jpg",
-    "w": 640,
-    "h": 456
-  },
   "/media/manga/IMG_5253.JPG": {
     "thumb": "/media/manga/thumbs/IMG_5253.jpg",
     "w": 640,
@@ -141,6 +121,16 @@
   },
   "/media/manga/climb-view.jpg": {
     "thumb": "/media/manga/thumbs/climb-view.jpg",
+    "w": 640,
+    "h": 459
+  },
+  "/media/manga/direct-shoot.jpg": {
+    "thumb": "/media/manga/thumbs/direct-shoot.jpg",
+    "w": 640,
+    "h": 459
+  },
+  "/media/manga/goal-roar.jpg": {
+    "thumb": "/media/manga/thumbs/goal-roar.jpg",
     "w": 640,
     "h": 459
   },
