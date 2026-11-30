@@ -1,8 +1,12 @@
-// Makes grid thumbnails for the gallery photos and records every photo's size.
-// Run after adding photos:  npm run thumbs   (macOS only: uses sips)
+// Add photos by dropping them in public/media/<page>/ (hiking, manga, design),
+// then run:  npm run thumbs   (macOS only: uses sips)
+// It converts HEIC/WebP to JPG, makes the grid thumbnails, records every photo's
+// size, and lists the photos in src/data/galleryFiles.json. The gallery page
+// mixes wide and tall photos on its own, so there is no order to maintain.
 import { execFileSync } from "node:child_process";
 import {
   closeSync,
+  existsSync,
   mkdirSync,
   openSync,
   readSync,
@@ -19,6 +23,7 @@ const FOLDERS = {
   experience: { longEdge: 1000, quality: 72, recursive: true },
 };
 const IMAGE = /\.(jpe?g|png)$/i;
+const CONVERT = /\.(heic|heif|webp)$/i; // turned into a .jpg next to the original
 
 // Phones tag photos with a rotation instead of rotating the pixels. Browsers
 // honor the tag, so a 1800x1350 file tagged 5-8 actually shows as 1350x1800.
@@ -74,14 +79,41 @@ const listImages = (dir, recursive, prefix = "") => {
   });
 };
 
+// Convert HEIC/WebP drops to JPG (the original is left alone).
+const convertDrops = (dir) => {
+  let names;
+  try {
+    names = readdirSync(dir);
+  } catch {
+    return;
+  }
+  for (const name of names.filter((n) => CONVERT.test(n))) {
+    const out = join(dir, `${parse(name).name}.jpg`);
+    if (existsSync(out)) continue;
+    try {
+      execFileSync(
+        "sips",
+        ["-s", "format", "jpeg", "-s", "formatOptions", "90", join(dir, name), "--out", out],
+        { stdio: "ignore" },
+      );
+      console.log(`converted ${name} -> ${parse(name).name}.jpg`);
+    } catch {
+      console.warn(`could not convert ${name}; save it as JPG and try again`);
+    }
+  }
+};
+
 const meta = {};
+const files = {};
 
 for (const [folder, { longEdge, quality, recursive }] of Object.entries(FOLDERS)) {
   const dir = join("public/media", folder);
-  const files = listImages(dir, recursive).sort();
-  if (!files.length) continue;
+  convertDrops(dir);
+  const found = listImages(dir, recursive).sort();
+  if (!found.length) continue;
+  files[folder] = found.map((rel) => `/media/${folder}/${rel.split("\\").join("/")}`);
 
-  for (const rel of files) {
+  for (const rel of found) {
     const { dir: sub, name } = parse(rel);
     const thumbDir = join(dir, sub, "thumbs");
     mkdirSync(thumbDir, { recursive: true });
@@ -98,8 +130,9 @@ for (const [folder, { longEdge, quality, recursive }] of Object.entries(FOLDERS)
     const url = (p) => `/media/${folder}/${p.split("\\").join("/")}`;
     meta[url(rel)] = { thumb: url(join(sub, "thumbs", `${name}.jpg`)), w, h };
   }
-  console.log(`${folder}: ${files.length} thumbnails`);
+  console.log(`${folder}: ${found.length} thumbnails`);
 }
 
+writeFileSync("src/data/galleryFiles.json", JSON.stringify(files, null, 2) + "\n");
 writeFileSync("src/data/galleryMeta.json", JSON.stringify(meta, null, 2) + "\n");
 console.log(`wrote src/data/galleryMeta.json (${Object.keys(meta).length} photos)`);

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { design, hiking, manga, mangaPanels } from "../data/hobbies";
-import { PRIORITY_COUNT, withMeta } from "../data/gallery";
+import { PRIORITY_COUNT, arrange, withMeta } from "../data/gallery";
 import "./HobbyPage.css";
 
 const PAGES = {
@@ -238,12 +238,12 @@ export default function HobbyPage({ kind }) {
       <h1>{page.title}</h1>
       <p className="hb-dim hb-intro">{page.intro}</p>
 
-      {kind === "design" && <Gallery items={withMeta(design)} empty={page.empty} />}
-      {kind === "hiking" && <Gallery items={withMeta(hiking)} empty={page.empty} />}
+      {kind === "design" && <Gallery items={arrange(withMeta(design))} empty={page.empty} />}
+      {kind === "hiking" && <Gallery items={arrange(withMeta(hiking))} empty={page.empty} />}
       {kind === "manga" && (
         <>
           <Gallery
-            items={withMeta(mangaPanels.map((src) => ({ src })))}
+            items={arrange(withMeta(mangaPanels.map((src) => ({ src }))))}
             empty={page.empty}
           />
           <MangaList items={manga} />

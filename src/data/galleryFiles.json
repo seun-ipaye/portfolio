@@ -1,0 +1,50 @@
+{
+  "hiking": [
+    "/media/hiking/hike-1.jpg",
+    "/media/hiking/hike-2.jpg",
+    "/media/hiking/hike-3.jpg",
+    "/media/hiking/hike-4.jpg",
+    "/media/hiking/hike-5.jpg",
+    "/media/hiking/hike-6.jpg",
+    "/media/hiking/hike-7.jpg",
+    "/media/hiking/hike-8.jpg",
+    "/media/hiking/hike-9.jpg"
+  ],
+  "manga": [
+    "/media/manga/IMG_4969.JPG",
+    "/media/manga/IMG_4975.JPG",
+    "/media/manga/IMG_5253.JPG",
+    "/media/manga/IMG_5261.JPG",
+    "/media/manga/IMG_5262.JPG",
+    "/media/manga/IMG_5267.JPG",
+    "/media/manga/IMG_5268.JPG",
+    "/media/manga/IMG_5272.JPG",
+    "/media/manga/IMG_5283.JPG",
+    "/media/manga/IMG_5284.JPG",
+    "/media/manga/IMG_5285.JPG",
+    "/media/manga/IMG_5298.JPG",
+    "/media/manga/IMG_5384.JPG",
+    "/media/manga/IMG_5393.JPG",
+    "/media/manga/IMG_5394.JPG",
+    "/media/manga/climb-view.jpg",
+    "/media/manga/direct-shoot.jpg",
+    "/media/manga/goal-roar.jpg",
+    "/media/manga/night-view.jpg"
+  ],
+  "experience": [
+    "/media/experience/bscs/career-event.jpg",
+    "/media/experience/bscs/exec-dinner.jpg",
+    "/media/experience/bscs/games-night.jpg",
+    "/media/experience/bscs/hangout.jpg",
+    "/media/experience/bscs/involvement-fair.jpg",
+    "/media/experience/colorstack-uwindsor/whiteboard-session.jpg",
+    "/media/experience/colorstack-uwindsor/work-session.jpg",
+    "/media/experience/greenshield/clearcall-by-call-reason.png",
+    "/media/experience/greenshield/clearcall-by-client.png",
+    "/media/experience/greenshield/clearcall-transcript-insights.png",
+    "/media/experience/greenshield/providerconnect-home.png",
+    "/media/experience/sons-of-caesar/admin-dashboard.png",
+    "/media/experience/sons-of-caesar/chatbot.png",
+    "/media/experience/sons-of-caesar/event-photo-covered-eyes.png"
+  ]
+}
