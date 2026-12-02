@@ -1,0 +1,195 @@
+/* src/components/CompetitivePage.css */
+
+.cp-site {
+  max-width: 40rem;
+  margin-top: 2.5rem;
+}
+
+.cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.cp-name {
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cp-rating {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.cp-lines {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+.cp-heatmap {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cp-empty {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* difficulty colors: muted so they sit with the black and white. Swap these
+   three to try other looks (set all to #e8e8e8 for fully monochrome). */
+.cp-card {
+  --easy: #5fa89b;
+  --medium: #c4a05a;
+  --hard: #b86a64;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 1.25rem;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+}
+
+.cp-ring {
+  flex-shrink: 0;
+  width: 6.5rem;
+  height: 6.5rem;
+  transform: rotate(-90deg);
+}
+
+.cp-ring circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.cp-ring-track {
+  stroke: #1a1a1a;
+}
+
+.cp-ring-num {
+  transform: rotate(90deg);
+  transform-origin: 50px 50px;
+  fill: #fff;
+  stroke: none;
+  font-size: 26px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.cp-arc.cp-easy,
+.cp-fill.cp-easy {
+  stroke: var(--easy);
+  background: var(--easy);
+}
+.cp-arc.cp-medium,
+.cp-fill.cp-medium {
+  stroke: var(--medium);
+  background: var(--medium);
+}
+.cp-arc.cp-hard,
+.cp-fill.cp-hard {
+  stroke: var(--hard);
+  background: var(--hard);
+}
+
+.cp-bars {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cp-bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+
+.cp-label {
+  text-transform: lowercase;
+}
+.cp-text-easy { color: var(--easy); }
+.cp-text-medium { color: var(--medium); }
+.cp-text-hard { color: var(--hard); }
+
+.cp-count {
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.cp-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+
+.cp-fill {
+  display: block;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .cp-card {
+    gap: 1rem;
+    padding: 0.9rem;
+  }
+  .cp-ring {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+/* heat map: month labels above, date tooltip on hover */
+.cp-map {
+  position: relative;
+}
+
+.cp-months {
+  position: relative;
+  height: 1.1rem;
+  font-size: 0.7rem;
+  color: #6b6b6b;
+}
+
+.cp-months span {
+  position: absolute;
+  top: 0;
+}
+
+.cp-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  padding: 0.25rem 0.5rem;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #e8e8e8;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .cp-months span:not(.major) {
+    display: none;
+  }
+}
+
+/* near the right edge, anchor the tooltip to its right so it stays on screen */
+.cp-tip-end {
+  transform: translate(-90%, calc(-100% - 6px));
+}

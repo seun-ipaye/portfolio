@@ -117,12 +117,16 @@ function About() {
         <p>I'm a software developer.</p>
         <p>
           I study Computer Science at the University of Windsor, and I build
-          tools, apps, and small things I find useful.
+          software people actually use.
         </p>
         <p>I'm broadly interested in:</p>
         <ul>
-          <li>building software people actually use</li>
           <li>LLMs and AI tools</li>
+          <li>
+            <Link className="pf-inline-link" to="/competitive-programming">
+              competitive programming<span className="pf-arrow">→</span>
+            </Link>
+          </li>
           <li>
             <Link className="pf-inline-link" to="/open-source">
               open source contributions<span className="pf-arrow">→</span>
