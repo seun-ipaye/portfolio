@@ -1,0 +1,71 @@
+/* src/components/AiPage.css */
+
+.ai-intro,
+.ai-section {
+  max-width: 40rem;
+  line-height: 1.7;
+}
+
+.ai-section {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.ai-questions {
+  margin: 0.75rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.ai-questions li {
+  margin-bottom: 0.9rem;
+}
+
+.ai-questions li::marker {
+  color: #6b6b6b;
+}
+
+.ai-entry {
+  margin-top: 1.5rem;
+}
+
+.ai-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.ai-entry h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.ai-entry dt {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.ai-entry dd {
+  margin: 0;
+}
+
+.ai-link {
+  display: inline-block;
+  margin: 0.5rem 1rem 0 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ai-watched {
+  list-style: none;
+  padding: 0;
+}
+
+.ai-watched li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}

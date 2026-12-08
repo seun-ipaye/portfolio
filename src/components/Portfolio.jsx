@@ -1,6 +1,7 @@
 // src/components/Portfolio.jsx
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { SHOW_AI } from "../data/flags";
 import "./Portfolio.css";
 
 const TABS = ["about", "experience", "projects", "hobbies"];
@@ -121,7 +122,15 @@ function About() {
         </p>
         <p>I'm broadly interested in:</p>
         <ul>
-          <li>LLMs and AI tools</li>
+          <li>
+            {SHOW_AI ? (
+              <Link className="pf-inline-link" to="/ai">
+                LLMs and AI tools<span className="pf-arrow">→</span>
+              </Link>
+            ) : (
+              "LLMs and AI tools"
+            )}
+          </li>
           <li>
             <Link className="pf-inline-link" to="/competitive-programming">
               competitive programming<span className="pf-arrow">→</span>
