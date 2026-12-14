@@ -145,6 +145,7 @@ function Thumb({ item, priority, onOpen }) {
         height={item.h}
         alt={item.caption || ""}
         fetchPriority={priority ? "high" : undefined}
+        loading={priority ? undefined : "lazy"}
         onLoad={() => setLoaded(true)}
       />
     </button>

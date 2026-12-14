@@ -19,7 +19,19 @@ const fromFolder = (folder) =>
 
 export const hiking = fromFolder("hiking");
 
-export const mangaPanels = (files.manga || []);
+// Manga order, so panels from one series don't sit together. The grid pairs
+// wide and tall ones itself; new pictures not listed here go at the end.
+const wideOrder = ["IMG_5253", "direct-shoot", "night-view", "goal-roar", "climb-view"];
+const tallOrder = [
+  "IMG_5283", "IMG_5384", "IMG_4969", "IMG_4975", "IMG_5284", "IMG_5261", "IMG_5393",
+  "IMG_5262", "IMG_5267", "IMG_5268", "IMG_5285", "IMG_5272", "IMG_5394", "IMG_5298",
+];
+const order = [...wideOrder, ...tallOrder];
+const rank = (src) => {
+  const i = order.indexOf(src.split("/").pop().replace(/\.\w+$/, ""));
+  return i < 0 ? order.length : i;
+};
+export const mangaPanels = [...(files.manga || [])].sort((a, b) => rank(a) - rank(b));
 
 export const manga = [
   // { title: "Berserk", status: "read", favorite: true, note: "why I love it" },

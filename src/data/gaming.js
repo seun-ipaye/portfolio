@@ -26,7 +26,7 @@ export const gaming = {
       text: [
         "I've been grinding ranked ever since, on and off but always coming back to it, usually with friends. These days I mostly play Blade.",
       ],
-      badge: { src: "/media/experience/gaming/celestial.png", label: "current peak: Celestial I" },
+      badge: { src: "/media/badges/celestial.png", label: "current peak: Celestial I" },
     },
     {
       heading: "content and streaming",

@@ -17,8 +17,9 @@ import { join, parse } from "node:path";
 
 // recursive: also look inside subfolders (experience/<slug>/...)
 const FOLDERS = {
-  hiking: { longEdge: 800, quality: 68 },
-  manga: { longEdge: 640, quality: 68 },
+  // wideQuality: photos wider than tall, which take two grid columns
+  hiking: { longEdge: 1200, quality: 80, wideQuality: 90 },
+  manga: { longEdge: 1200, quality: 80, wideQuality: 90 },
   design: { longEdge: 800, quality: 68 },
   experience: { longEdge: 1000, quality: 72, recursive: true },
 };
@@ -106,7 +107,7 @@ const convertDrops = (dir) => {
 const meta = {};
 const files = {};
 
-for (const [folder, { longEdge, quality, recursive }] of Object.entries(FOLDERS)) {
+for (const [folder, { longEdge, quality, wideQuality = quality, recursive }] of Object.entries(FOLDERS)) {
   const dir = join("public/media", folder);
   convertDrops(dir);
   const found = listImages(dir, recursive).sort();
@@ -118,10 +119,11 @@ for (const [folder, { longEdge, quality, recursive }] of Object.entries(FOLDERS)
     const thumbDir = join(dir, sub, "thumbs");
     mkdirSync(thumbDir, { recursive: true });
     const out = join(thumbDir, `${name}.jpg`);
+    const [srcW, srcH] = size(join(dir, rel));
     execFileSync("sips", [
-      "-Z", String(longEdge),
+      "-Z", String(Math.min(longEdge, Math.max(srcW, srcH))), // never enlarge
       "-s", "format", "jpeg",
-      "-s", "formatOptions", String(quality),
+      "-s", "formatOptions", String(srcW > srcH ? wideQuality : quality),
       join(dir, rel),
       "--out", out,
     ], { stdio: "ignore" });
