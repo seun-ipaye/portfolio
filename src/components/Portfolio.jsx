@@ -1,7 +1,7 @@
 // src/components/Portfolio.jsx
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { SHOW_AI } from "../data/flags";
+import { SHOW_AI, SHOW_GAMING } from "../data/flags";
 import "./Portfolio.css";
 
 const TABS = ["about", "experience", "projects", "hobbies"];
@@ -99,6 +99,7 @@ const hobbies = [
   //["design", "Photoshop and visual design", "/design"],
   ["manga", "my favorite panels", "/manga"],
   ["hiking", "photos from my hikes", "/hiking"],
+  ...(SHOW_GAMING ? [["gaming", "Marvel Rivals and streaming", "/gaming"]] : []),
 ];
 
 const links = [

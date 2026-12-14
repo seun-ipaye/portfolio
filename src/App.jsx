@@ -7,7 +7,8 @@ import HobbyPage from "./components/HobbyPage";
 import OpenSource from "./components/OpenSource";
 import CompetitivePage from "./components/CompetitivePage";
 import AiPage from "./components/AiPage";
-import { SHOW_AI } from "./data/flags";
+import GamingPage from "./components/GamingPage";
+import { SHOW_AI, SHOW_GAMING } from "./data/flags";
 import ExperiencePage from "./components/ExperiencePage";
 import { design, hiking, mangaPanels } from "./data/hobbies";
 import { warmGalleries } from "./data/gallery";
@@ -59,6 +60,7 @@ function App() {
         <Route path="/open-source" element={<OpenSource />} />
         <Route path="/competitive-programming" element={<CompetitivePage />} />
         {SHOW_AI && <Route path="/ai" element={<AiPage />} />}
+        {SHOW_GAMING && <Route path="/gaming" element={<GamingPage />} />}
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>
