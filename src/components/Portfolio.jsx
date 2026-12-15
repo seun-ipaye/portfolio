@@ -55,7 +55,7 @@ const leadership = [
 const projects = [
   {
     name: "Wake Up!",
-    text: "anomaly horror game set across one work week. Best Overall in Interactive Systems, Visualization & Digital Experiences at Demo Day",
+    text: "anomaly horror game set across one work week. Best Overall in Digital Experiences at Demo Day",
     href: "https://emilylynne77.github.io/wakeup_game-card/",
     github: "https://github.com/seun-ipaye/wakeup",
     stack: "Unity 6, C#, URP",
