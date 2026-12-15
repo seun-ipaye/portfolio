@@ -307,6 +307,10 @@ a.pf-row-link:not(.pf-row-page):hover .pf-row-main,
   font-size: 0.62rem;
 }
 
+.pf-shrunk {
+  font-size: 0.82em;
+}
+
 .pf-project-left .pf-row-main {
   white-space: nowrap;
 }

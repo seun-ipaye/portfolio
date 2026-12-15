@@ -1,5 +1,5 @@
 // src/components/Portfolio.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { SHOW_AI, SHOW_GAMING } from "../data/flags";
 import "./Portfolio.css";
@@ -54,6 +54,13 @@ const leadership = [
 // name links to the live thing; github is the repo; stack shows on the right.
 const projects = [
   {
+    name: "Wake Up!",
+    text: "anomaly horror game set across one work week. Best Overall in Interactive Systems, Visualization & Digital Experiences at Demo Day",
+    href: "https://emilylynne77.github.io/wakeup_game-card/",
+    github: "https://github.com/seun-ipaye/wakeup",
+    stack: "Unity 6, C#, URP",
+  },
+  {
     name: "RunNow",
     text: "finds running loops in Toronto with the fewest red lights",
     href: "https://run-now-production.up.railway.app",
@@ -68,6 +75,12 @@ const projects = [
     stack: "Python, discord.py, SQLite, APScheduler, Railway, GitHub API",
   },
   {
+    name: "Envy",
+    text: "Discord bot for competitive programmers, ranks users by verified Leetcode and Codeforces stats",
+    github: "https://github.com/seun-ipaye/envy",
+    stack: "TypeScript, discord.js, SQLite, Railway",
+  },
+  {
     name: "OAMax",
     text: "Chrome extension for randomized LeetCode practice and timed OA simulation",
     href: "https://chromewebstore.google.com/detail/oamax/ihegbmjjphimjplnekfadnphldihopnd",
@@ -80,11 +93,6 @@ const projects = [
     href: "https://www.npmjs.com/package/ascii-waves",
     github: "https://github.com/seun-ipaye/ascii-waves",
     stack: "TypeScript, React",
-  },
-  {
-    name: "Walksafe",
-    text: "notifies volunteers when students request a campus walk",
-    stack: "React Native, Expo, TypeScript, Firebase",
   },
   // {
   //   name: "Spotify Playlist Manager",
@@ -225,6 +233,29 @@ function Experience() {
   );
 }
 
+// A project description that would wrap onto a second line is shown smaller.
+function FitText({ children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const fit = () => {
+      el.classList.remove("pf-shrunk");
+      const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
+      if (el.getBoundingClientRect().height > lineHeight * 1.5) el.classList.add("pf-shrunk");
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el.parentElement);
+    document.fonts?.ready.then(fit);
+    return () => observer.disconnect();
+  }, [children]);
+  return (
+    <span ref={ref} className="pf-dim">
+      {children}
+    </span>
+  );
+}
+
 function Projects({ items }) {
   const link = (href, label, cls) => (
     <a className={cls} href={href} target="_blank" rel="noopener noreferrer">
@@ -260,7 +291,7 @@ function Projects({ items }) {
             )}
           </div>
           <div className="pf-project-right">
-            <span className="pf-dim">{p.text}</span>
+            <FitText>{p.text}</FitText>
             {p.stack && <span className="pf-dim pf-small">{p.stack}</span>}
           </div>
         </li>
