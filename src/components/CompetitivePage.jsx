@@ -261,6 +261,15 @@ export default function CompetitivePage() {
           empty="no submissions yet."
         />
       )}
+      <p className="cp-discord">
+        <a
+          href="https://discord.gg/asVnrU8epw"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join my competitive programming Discord!
+        </a>
+      </p>
     </main>
   );
 }

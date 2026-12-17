@@ -1,7 +1,10 @@
 // Content for the /ai page. Empty lists don't show, so fill things in as you go.
 
-export const intro =
-  "I got curious about whether an AI can change its own personality, and kept pulling the thread. This is where I write down my questions, what I try, and what breaks.";
+// Two short paragraphs: the general interest first, then what it turned into.
+export const intro = [
+  "I'm interested in LLMs, AI and machine learning. How a model can learn to write, reason and hold a conversation just by looking at a ton of examples.",
+  "I got curious about whether an AI can change its own personality. This is where I write down my questions, what I try, and what breaks.",
+];
 
 export const questions = [
   "If a model's personality lives in its weights, how much training data does it take to change it?",

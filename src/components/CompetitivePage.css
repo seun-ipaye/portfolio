@@ -193,3 +193,19 @@
 .cp-tip-end {
   transform: translate(-90%, calc(-100% - 6px));
 }
+
+.cp-discord {
+  margin: 2.5rem 0 1.5rem;
+}
+
+.cp-discord a {
+  color: #bdbdbd;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.cp-discord a:hover {
+  color: #fff;
+}

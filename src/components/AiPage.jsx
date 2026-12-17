@@ -21,7 +21,11 @@ export default function AiPage() {
         ← about
       </Link>
       <h1>LLMs and AI</h1>
-      <p className="hb-dim hb-intro ai-intro">{intro}</p>
+      {intro.map((p) => (
+        <p key={p} className="hb-dim hb-intro ai-intro">
+          {p}
+        </p>
+      ))}
 
       <section className="ai-section">
         <h2 className="hb-section">questions I'm asking</h2>
@@ -33,10 +37,10 @@ export default function AiPage() {
       </section>
 
       <section className="ai-section">
-        <h2 className="hb-section">experiments</h2>
+        {/* <h2 className="hb-section">experiments</h2>
         {experiments.length === 0 && (
           <p className="hb-dim">first one coming soon.</p>
-        )}
+        )} */}
         {experiments.map((e) => (
           <article key={e.title} className="ai-entry">
             <div className="ai-entry-head">
