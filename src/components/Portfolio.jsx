@@ -8,6 +8,11 @@ const TABS = ["about", "experience", "projects", "hobbies"];
 
 const professional = [
   {
+    role: "Database Developer Co-op (Incoming)",
+    company: "Stellantis",
+    date: "Jan 2027 – Apr 2027",
+  },
+  {
     role: "Full Stack Developer (Founder)",
     company: "Sons of Caesar",
     page: "sons-of-caesar",
