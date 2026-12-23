@@ -2,6 +2,7 @@
 // A lab notebook at /ai. The words live in src/data/aiNotes.js.
 import { Link } from "react-router-dom";
 import { experiments, intro, questions, watched } from "../data/aiNotes";
+import { SHOW_DIARY } from "../data/flags";
 import "./HobbyPage.css";
 import "./AiPage.css";
 
@@ -26,6 +27,12 @@ export default function AiPage() {
           {p}
         </p>
       ))}
+
+      {SHOW_DIARY && (
+        <Link to="/ai/diary" className="ai-diary">
+          open my diary →
+        </Link>
+      )}
 
       <section className="ai-section">
         <h2 className="hb-section">questions I'm asking</h2>

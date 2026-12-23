@@ -3,5 +3,8 @@
 // The AI page is published.
 export const SHOW_AI = true;
 
+// The diary is a preview for now. To publish:  export const SHOW_DIARY = true;
+export const SHOW_DIARY = import.meta.env.DEV;
+
 // The gaming page is published.
 export const SHOW_GAMING = true;

@@ -69,3 +69,17 @@
   align-items: baseline;
   gap: 0 1rem;
 }
+
+.ai-diary {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #fff;
+  font-size: 0.9rem;
+  color: #fff;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ai-diary:hover {
+  background: #fff;
+  color: #000;
+}
