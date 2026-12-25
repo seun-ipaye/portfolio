@@ -195,10 +195,13 @@
 }
 
 /* into and out of the diary. Timed from a screen recording: Safari fades its
-   bars at a steady rate over about 0.115s, so the page does the same. */
+   bars at a steady rate, starting about 0.02s after the page would, so the
+   page waits that long and then does the same. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.115s;
+  animation-duration: 0.095s;
+  animation-delay: 0.02s;
+  animation-fill-mode: both;
   animation-timing-function: linear;
 }
 
