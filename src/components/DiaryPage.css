@@ -194,14 +194,12 @@
   overflow-y: auto;
 }
 
-/* into and out of the diary. Kept short to match how fast Safari recolours
-   its top and bottom bars, which the page cannot control. */
+/* into and out of the diary. Timed from a screen recording: Safari fades its
+   bars at a steady rate over about 0.115s, so the page does the same. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.15s;
-  animation-delay: 0.01s;
-  animation-fill-mode: both;
-  animation-timing-function: ease-out;
+  animation-duration: 0.115s;
+  animation-timing-function: linear;
 }
 
 html.diary-open,

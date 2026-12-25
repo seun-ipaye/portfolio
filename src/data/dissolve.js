@@ -11,7 +11,10 @@ export function dissolve(go, arrived) {
   const done = () => {
     clearTimeout(timer);
     busy = false;
+    // more than once: Safari has been seen ignoring the first change
     nudgeBars();
+    setTimeout(nudgeBars, 300);
+    setTimeout(nudgeBars, 800);
   };
   // never stay locked, even if the browser drops the transition
   timer = setTimeout(done, 1500);
