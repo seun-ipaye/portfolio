@@ -198,7 +198,7 @@
    its top and bottom bars, which the page cannot control. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.28s;
+  animation-duration: 0.25s;
   animation-timing-function: ease-out;
 }
 
