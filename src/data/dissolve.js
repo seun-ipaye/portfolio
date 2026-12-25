@@ -1,11 +1,14 @@
 // Cross-fades from one page to the next. `arrived` says when the new page is on
 // screen, because the router renders a moment after navigate() is called.
 let busy = false;
+let checks = [];
 
 export function dissolve(go, arrived) {
   // one at a time: a second tap during a fade is ignored, not stacked on top
   if (busy) return;
   busy = true;
+  // a check left over from the last page would make the bars jump mid-fade
+  checks.forEach(clearTimeout);
 
   let timer;
   const done = () => {
@@ -13,10 +16,7 @@ export function dissolve(go, arrived) {
     busy = false;
     document.documentElement.classList.remove("opening-diary");
     paintToAddress();
-    // more than once: Safari has been seen ignoring the first change
-    nudgeBars();
-    setTimeout(nudgeBars, 300);
-    setTimeout(nudgeBars, 800);
+    checkLater();
   };
   // never stay locked, even if the browser drops the transition
   timer = setTimeout(done, 1500);
@@ -44,9 +44,19 @@ export function dissolve(go, arrived) {
 const onDiary = () => location.pathname.startsWith("/ai/diary");
 const paintToAddress = () => paintPage(onDiary());
 
-// for route changes: during a fade, dissolve() picks the moment instead
+// for every route change, including the browser's back and forward buttons and
+// swipes. During a fade, dissolve() picks the moment instead
 export function followRoute() {
-  if (!busy) paintToAddress();
+  if (busy) return;
+  paintToAddress();
+  checkLater();
+}
+
+// Safari has been seen ignoring a colour change, so look again once the page
+// has settled. The colour comes from the address, so it can't end up stale.
+function checkLater() {
+  checks.forEach(clearTimeout);
+  checks = [100, 400, 900].map((ms) => setTimeout(nudgeBars, ms));
 }
 
 // The one place that decides the page and browser-bar colour.
@@ -56,10 +66,8 @@ export function paintPage(white) {
   document.body.style.backgroundColor = white ? "#ffffff" : "#000000";
 }
 
-// Safari can miss a colour change made during a fade, so once it is over,
-// change the colour by one shade and back to make it look again.
+// Change the colour by one shade and back to make Safari read it again.
 function nudgeBars() {
-  const white = document.documentElement.classList.contains("diary-open");
-  document.body.style.backgroundColor = white ? "#fefefe" : "#010101";
-  setTimeout(() => paintPage(document.documentElement.classList.contains("diary-open")), 60);
+  document.body.style.backgroundColor = onDiary() ? "#fefefe" : "#010101";
+  setTimeout(paintToAddress, 60);
 }
