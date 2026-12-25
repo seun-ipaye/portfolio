@@ -8,13 +8,6 @@
   background: #fff;
   color: #000;
   font-family: Georgia, "Times New Roman", serif;
-  animation: dy-in 0.5s ease;
-}
-
-@keyframes dy-in {
-  from {
-    opacity: 0;
-  }
 }
 
 .dy-page,

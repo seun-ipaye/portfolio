@@ -1,8 +1,9 @@
 // src/components/AiPage.jsx
 // A lab notebook at /ai. The words live in src/data/aiNotes.js.
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { experiments, intro, questions, watched } from "../data/aiNotes";
 import { SHOW_DIARY } from "../data/flags";
+import { dissolve } from "../data/dissolve";
 import "./HobbyPage.css";
 import "./AiPage.css";
 
@@ -16,6 +17,18 @@ const FIELDS = [
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function AiPage() {
+  const navigate = useNavigate();
+
+  const openDiary = (e) => {
+    // leave "open in new tab" clicks to the browser
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    dissolve(
+      () => navigate("/ai/diary"),
+      () => document.querySelector(".dy"),
+    );
+  };
+
   return (
     <main className="hb">
       <Link to="/" className="hb-back">
@@ -29,7 +42,7 @@ export default function AiPage() {
       ))}
 
       {SHOW_DIARY && (
-        <Link to="/ai/diary" className="ai-diary">
+        <Link to="/ai/diary" className="ai-diary" onClick={openDiary}>
           open my diary →
         </Link>
       )}

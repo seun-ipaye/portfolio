@@ -209,3 +209,30 @@
 .cp-discord a:hover {
   color: #fff;
 }
+
+/* keep the whole page on one screen, phones included */
+.hb.cp {
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.hb.cp h1 {
+  margin-top: 1rem;
+  font-size: 1.7rem;
+}
+
+.cp .cp-site {
+  margin-top: 1.25rem;
+}
+
+.cp .cp-lines {
+  margin: 0.25rem 0 0.6rem;
+}
+
+.cp .cp-card {
+  margin-bottom: 0.75rem;
+}
+
+.cp .cp-discord {
+  margin: 1.25rem 0 0;
+}

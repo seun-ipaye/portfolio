@@ -1,6 +1,6 @@
 // src/App.jsx
 import { useEffect, useState } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import AsciiField from "./components/AsciiField";
 import Portfolio from "./components/Portfolio";
 import HobbyPage from "./components/HobbyPage";
@@ -25,6 +25,8 @@ function App() {
   });
 
   const music = useMusic();
+  // the diary is a white page: nothing black should sit behind it
+  const white = useLocation().pathname.startsWith("/ai/diary");
 
   const toggleCalm = () =>
     setCalm((c) => {
@@ -42,7 +44,7 @@ function App() {
 
   return (
     <>
-      {calm ? (
+      {white ? null : calm ? (
         <div style={{ position: "fixed", inset: 0, background: "#000" }} />
       ) : (
         <AsciiField />

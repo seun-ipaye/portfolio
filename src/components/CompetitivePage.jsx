@@ -228,12 +228,11 @@ export default function CompetitivePage() {
     cf && (cf.solved > 0 || cf.rating != null || Object.keys(cf.calendar || {}).length > 0);
 
   return (
-    <main className="hb">
+    <main className="hb cp">
       <Link to="/" className="hb-back">
         ← about
       </Link>
       <h1>competitive programming</h1>
-      <p className="hb-dim hb-intro">where I practice problem solving.</p>
 
       {lc && (
         <Site

@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { entries } from "../data/diary";
+import { dissolve } from "../data/dissolve";
 import DiaryDrawing from "./DiaryDrawing";
 import "./DiaryPage.css";
 
@@ -64,15 +65,11 @@ export default function DiaryPage() {
 
   // dissolve straight into the AI page (browsers without view transitions just switch)
   const back = () => {
-    if (!document.startViewTransition) return navigate("/ai");
     const diary = page.current;
-    document.startViewTransition(async () => {
-      navigate("/ai");
-      // the router renders a moment later: hold the dissolve until the diary is gone
-      for (let i = 0; i < 50 && diary.isConnected; i++) {
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-    });
+    dissolve(
+      () => navigate("/ai"),
+      () => !diary.isConnected,
+    );
   };
 
   const random = () => {

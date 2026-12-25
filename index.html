@@ -6,6 +6,18 @@
     <link rel="preload" as="image" href="/media/me-web.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      if (location.pathname.startsWith("/ai/diary")) {
+        document.documentElement.classList.add("diary-open");
+        document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+      }
+    </script>
+    <style>
+      html.diary-open,
+      html.diary-open body {
+        background: #fff !important;
+      }
+    </style>
     <title>Seun's Portfolio</title>
     <meta
       name="description"
