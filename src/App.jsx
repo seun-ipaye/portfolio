@@ -47,11 +47,7 @@ function App() {
 
   return (
     <>
-      {white ? null : calm ? (
-        <div style={{ position: "fixed", inset: 0, background: "#000" }} />
-      ) : (
-        <AsciiField />
-      )}
+      {!white && !calm && <AsciiField />}
       <Routes>
         <Route path="/" element={
             <Portfolio
