@@ -193,11 +193,12 @@
   overflow-y: auto;
 }
 
-/* leaving the diary */
+/* into and out of the diary. Kept short to match how fast Safari recolours
+   its top and bottom bars, which the page cannot control. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.45s;
-  animation-timing-function: ease-in-out;
+  animation-duration: 0.22s;
+  animation-timing-function: ease-out;
 }
 
 html.diary-open,
