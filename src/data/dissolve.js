@@ -26,9 +26,11 @@ export function dissolve(go, arrived) {
     setTimeout(done, 100);
     return;
   }
+  // read before go(): going back through history changes the address later
+  const opening = !onDiary();
   const transition = document.startViewTransition(async () => {
     go();
-    document.documentElement.classList.toggle("opening-diary", onDiary());
+    document.documentElement.classList.toggle("opening-diary", opening);
     for (let i = 0; i < 50 && !arrived(); i++) {
       await new Promise((resolve) => setTimeout(resolve, 10));
     }

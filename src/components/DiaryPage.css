@@ -199,16 +199,16 @@
    page waits that long and then does the same. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.095s;
-  animation-delay: 0.02s;
+  animation-duration: 0.1s;
+  animation-delay: 0.025s;
   animation-fill-mode: both;
   animation-timing-function: linear;
 }
 
-/* opening only: starting point until it has been checked on a phone */
+/* opening only: the page ran about 0.02s ahead of the bars */
 html.opening-diary::view-transition-old(root),
 html.opening-diary::view-transition-new(root) {
-  animation-delay: 0.025s;
+  animation-delay: 0.045s;
 }
 
 html.diary-open,
