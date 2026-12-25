@@ -11,6 +11,8 @@ export function dissolve(go, arrived) {
   const done = () => {
     clearTimeout(timer);
     busy = false;
+    document.documentElement.classList.remove("opening-diary");
+    paintToAddress();
     // more than once: Safari has been seen ignoring the first change
     nudgeBars();
     setTimeout(nudgeBars, 300);
@@ -26,11 +28,23 @@ export function dissolve(go, arrived) {
   }
   const transition = document.startViewTransition(async () => {
     go();
+    document.documentElement.classList.toggle("opening-diary", onDiary());
     for (let i = 0; i < 50 && !arrived(); i++) {
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
   });
+  // the screen is frozen until now, so changing the bars any sooner would give
+  // them a head start on the fade
+  transition.ready.then(paintToAddress, () => {});
   transition.finished.then(done, done);
+}
+
+const onDiary = () => location.pathname.startsWith("/ai/diary");
+const paintToAddress = () => paintPage(onDiary());
+
+// for route changes: during a fade, dissolve() picks the moment instead
+export function followRoute() {
+  if (!busy) paintToAddress();
 }
 
 // The one place that decides the page and browser-bar colour.

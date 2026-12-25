@@ -13,7 +13,7 @@ import { SHOW_AI, SHOW_DIARY, SHOW_GAMING } from "./data/flags";
 import ExperiencePage from "./components/ExperiencePage";
 import { design, hiking, mangaPanels } from "./data/hobbies";
 import { warmGalleries } from "./data/gallery";
-import { paintPage } from "./data/dissolve";
+import { followRoute } from "./data/dissolve";
 import { useMusic } from "./data/music";
 
 function App() {
@@ -29,7 +29,7 @@ function App() {
   // the diary is a white page: nothing black should sit behind it
   const white = useLocation().pathname.startsWith("/ai/diary");
   // follows the address, so buttons, swipes and the back button all agree
-  useLayoutEffect(() => paintPage(white), [white]);
+  useLayoutEffect(() => followRoute(), [white]);
 
   const toggleCalm = () =>
     setCalm((c) => {

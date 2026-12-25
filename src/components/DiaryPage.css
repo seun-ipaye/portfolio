@@ -205,6 +205,12 @@
   animation-timing-function: linear;
 }
 
+/* opening only: starting point until it has been checked on a phone */
+html.opening-diary::view-transition-old(root),
+html.opening-diary::view-transition-new(root) {
+  animation-delay: 0.025s;
+}
+
 html.diary-open,
 html.diary-open body {
   background-color: #fff;
