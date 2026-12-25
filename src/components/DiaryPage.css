@@ -206,3 +206,9 @@
   animation-duration: 0.45s;
   animation-timing-function: ease-in-out;
 }
+
+html.diary-open,
+html.diary-open body {
+  background-color: #fff;
+  color-scheme: light;
+}

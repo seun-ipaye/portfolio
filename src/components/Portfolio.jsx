@@ -82,6 +82,7 @@ const projects = [
   {
     name: "Envy",
     text: "Discord bot for competitive programmers, ranks users by verified Leetcode and Codeforces stats",
+    href: "https://top.gg/bot/1577760959580209322",
     github: "https://github.com/seun-ipaye/envy",
     stack: "TypeScript, discord.js, SQLite, Railway",
   },
