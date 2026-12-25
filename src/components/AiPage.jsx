@@ -24,7 +24,7 @@ export default function AiPage() {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     dissolve(
-      () => navigate("/ai/diary"),
+      () => navigate("/ai/diary", { state: { fromAi: true } }),
       () => document.querySelector(".dy"),
     );
   };

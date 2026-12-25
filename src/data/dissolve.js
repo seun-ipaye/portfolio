@@ -1,11 +1,46 @@
 // Cross-fades from one page to the next. `arrived` says when the new page is on
 // screen, because the router renders a moment after navigate() is called.
+let busy = false;
+
 export function dissolve(go, arrived) {
-  if (!document.startViewTransition) return go();
-  document.startViewTransition(async () => {
+  // one at a time: a second tap during a fade is ignored, not stacked on top
+  if (busy) return;
+  busy = true;
+
+  let timer;
+  const done = () => {
+    clearTimeout(timer);
+    busy = false;
+    nudgeBars();
+  };
+  // never stay locked, even if the browser drops the transition
+  timer = setTimeout(done, 1500);
+
+  if (!document.startViewTransition) {
+    go();
+    setTimeout(done, 100);
+    return;
+  }
+  const transition = document.startViewTransition(async () => {
     go();
     for (let i = 0; i < 50 && !arrived(); i++) {
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
   });
+  transition.finished.then(done, done);
+}
+
+// The one place that decides the page and browser-bar colour.
+export function paintPage(white) {
+  document.documentElement.classList.toggle("diary-open", white);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", white ? "#ffffff" : "#000000");
+  document.body.style.backgroundColor = white ? "#ffffff" : "#000000";
+}
+
+// Safari can miss a colour change made during a fade, so once it is over,
+// change the colour by one shade and back to make it look again.
+function nudgeBars() {
+  const white = document.documentElement.classList.contains("diary-open");
+  document.body.style.backgroundColor = white ? "#fefefe" : "#010101";
+  setTimeout(() => paintPage(document.documentElement.classList.contains("diary-open")), 60);
 }

@@ -1,6 +1,6 @@
 // The diary at /ai/diary. The entries live in src/data/diary.js.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { entries } from "../data/diary";
 import { dissolve } from "../data/dissolve";
 import DiaryDrawing from "./DiaryDrawing";
@@ -34,6 +34,7 @@ function Block({ type, text, turns }) {
 export default function DiaryPage() {
   const [open, setOpen] = useState(null);
   const navigate = useNavigate();
+  const fromAi = useLocation().state?.fromAi;
   const page = useRef(null);
   // true once the page has scrolled as far as it goes, with the motto on top
   const [pinned, setPinned] = useState(false);
@@ -48,18 +49,6 @@ export default function DiaryPage() {
     if (open) page.current.scrollTo({ top: page.current.scrollHeight, behavior: "smooth" });
   }, [open]);
 
-  // the phone's status and address bars take their colour from the page, so
-  // turn the page itself white while the diary is open
-  useLayoutEffect(() => {
-    const theme = document.querySelector('meta[name="theme-color"]');
-    document.documentElement.classList.add("diary-open");
-    theme?.setAttribute("content", "#ffffff");
-    return () => {
-      document.documentElement.classList.remove("diary-open");
-      theme?.setAttribute("content", "#000000");
-    };
-  }, []);
-
   // only one day can be open, and the rest step aside while it is
   const shown = open ? pages.filter((e) => e.date === open) : pages;
 
@@ -67,7 +56,9 @@ export default function DiaryPage() {
   const back = () => {
     const diary = page.current;
     dissolve(
-      () => navigate("/ai"),
+      // step back through history if we came from the AI page, so the
+      // browser's own back button doesn't need pressing twice
+      () => (fromAi ? navigate(-1) : navigate("/ai", { replace: true })),
       () => !diary.isConnected,
     );
   };

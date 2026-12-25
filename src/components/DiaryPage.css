@@ -41,6 +41,7 @@
 
 .dy button,
 .dy a {
+  touch-action: manipulation;
   font: inherit;
   color: inherit;
   background: none;
@@ -197,7 +198,7 @@
    its top and bottom bars, which the page cannot control. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.22s;
+  animation-duration: 0.28s;
   animation-timing-function: ease-out;
 }
 

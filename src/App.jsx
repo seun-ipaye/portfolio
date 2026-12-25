@@ -1,5 +1,5 @@
 // src/App.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import AsciiField from "./components/AsciiField";
 import Portfolio from "./components/Portfolio";
@@ -13,6 +13,7 @@ import { SHOW_AI, SHOW_DIARY, SHOW_GAMING } from "./data/flags";
 import ExperiencePage from "./components/ExperiencePage";
 import { design, hiking, mangaPanels } from "./data/hobbies";
 import { warmGalleries } from "./data/gallery";
+import { paintPage } from "./data/dissolve";
 import { useMusic } from "./data/music";
 
 function App() {
@@ -27,6 +28,8 @@ function App() {
   const music = useMusic();
   // the diary is a white page: nothing black should sit behind it
   const white = useLocation().pathname.startsWith("/ai/diary");
+  // follows the address, so buttons, swipes and the back button all agree
+  useLayoutEffect(() => paintPage(white), [white]);
 
   const toggleCalm = () =>
     setCalm((c) => {
